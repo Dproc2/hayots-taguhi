@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29234e">
+  <title>Հայոց թագուհիները | Թվային կրթական հարթակ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#" onclick="showPage('home')">
+    👑 Հայոց թագուհիները
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav id="navigation">
+    <button onclick="showPage('home')">Գլխավոր</button>
+    <button onclick="showPage('queens')">Թագուհիներ</button>
+    <button onclick="showPage('timeline')">Ժամանակագիծ</button>
+    <button onclick="showPage('games')">Խաղեր</button>
+    <button onclick="showPage('museum')">Թանգարան</button>
+    <button onclick="showPage('ai')">ԱԲ զրույց</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ԳԼԽԱՎՈՐ -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">ՊԱՏՄՈՒԹՅՈՒՆԸ՝ ՆՈՐ ՁԵՎՈՎ</span>
+      <h1>Հայոց<br><span>թագուհիները</span></h1>
+      <p>
+        Բացահայտի՛ր հայոց պատմության նշանավոր կանանց
+        կյանքը, գործունեությունն ու ժառանգությունը։
+      </p>
+      <button class="primary-btn" onclick="showPage('queens')">
+        Սկսել բացահայտումը →
+      </button>
+    </div>
+    <div class="crown-art">👑</div>
+  </div>
+
+  <h2 class="section-title">Բացահայտի՛ր մեր հարթակը</h2>
+  <div class="dashboard">
+    <div class="dash-card" onclick="showPage('queens')">
+      <span>👸</span><h3>Թագուհիներ</h3>
+      <p>Ծանոթացիր պատմական կերպարներին</p>
+    </div>
+    <div class="dash-card" onclick="showPage('timeline')">
+      <span>⌛</span><h3>Ժամանակագիծ</h3>
+      <p>Ճանապարհորդիր դարերի միջով</p>
+    </div>
+    <div class="dash-card" onclick="showPage('games')">
+      <span>🎮</span><h3>Խաղեր</h3>
+      <p>Ստուգիր գիտելիքներդ</p>
+    </div>
+    <div class="dash-card" onclick="showPage('museum')">
+      <span>🏛️</span><h3>Թանգարան</h3>
+      <p>Բացահայտիր պատմական ժառանգությունը</p>
+    </div>
+    <div class="dash-card" onclick="showPage('ai')">
+      <span>🤖</span><h3>ԱԲ զրույց</h3>
+      <p>Հարցեր ուղղիր թագուհուն</p>
+    </div>
+  </div>
+
+  <div class="quote">
+    «Ճանաչելով անցյալը՝ կերտում ենք ապագան»
+  </div>
+</section>
+
+<!-- ԹԱԳՈՒՀԻՆԵՐ -->
+<section id="queens" class="page">
+  <h2 class="section-title">Հայոց թագուհիների հանրագիտարան</h2>
+  <p class="intro">Ընտրիր թագուհուն և բացահայտիր նրա պատմությունը։</p>
+  <div id="queen-list" class="queen-grid"></div>
+  <div id="queen-details"></div>
+</section>
+
+<!-- ԺԱՄԱՆԱԿԱԳԻԾ -->
+<section id="timeline" class="page">
+  <h2 class="section-title">Պատմական ժամանակագիծ</h2>
+  <p class="intro">Հայոց թագուհիների ճանապարհը պատմության մեջ։</p>
+  <div id="timeline-list" class="timeline"></div>
+</section>
+
+<!-- ԽԱՂԵՐ -->
+<section id="games" class="page">
+  <h2 class="section-title">Խաղերի աշխարհ</h2>
+
+  <div class="game-menu">
+    <button class="game-tab selected" onclick="openGame('quiz',this)">
+      🧠 Վիկտորինա
+    </button>
+    <button class="game-tab" onclick="openGame('memory',this)">
+      🃏 Գտիր զույգը
+    </button>
+    <button class="game-tab" onclick="openGame('quest',this)">
+      🔐 Գաղտնիք
+    </button>
+  </div>
+
+  <div id="quiz" class="game-panel">
+    <h3>Ճանաչի՛ր հայոց թագուհուն</h3>
+    <div id="quiz-area"></div>
+  </div>
+
+  <div id="memory" class="game-panel hidden">
+    <h3>Գտի՛ր համապատասխան զույգերը</h3>
+    <p>Համադրիր թագուհու անունը նրա պատմական փաստի հետ։</p>
+    <div id="memory-area" class="memory-grid"></div>
+    <p id="memory-result"></p>
+    <button class="primary-btn" onclick="startMemory()">Նոր խաղ</button>
+  </div>
+
+  <div id="quest" class="game-panel hidden">
+    <h3>Թագուհու գաղտնիքը</h3>
+    <p id="riddle-question"></p>
+    <input id="riddle-answer" placeholder="Գրիր պատասխանը">
+    <button class="primary-btn" onclick="checkRiddle()">Ստուգել</button>
+    <p id="riddle-result"></p>
+    <button class="secondary-btn" onclick="nextRiddle()">Հաջորդ հանելուկ →</button>
+  </div>
+</section>
+
+<!-- ԹԱՆԳԱՐԱՆ -->
+<section id="museum" class="page">
+  <h2 class="section-title">Վիրտուալ թանգարան</h2>
+  <p class="intro">
+    Պատմական ժառանգությունը՝ մեկ թվային տարածքում։
+  </p>
+  <div class="museum-grid">
+    <div class="museum-card">
+      <div class="museum-icon">🏰</div>
+      <h3>Անի</h3>
+      <p>Բագրատունյաց Հայաստանի նշանավոր մայրաքաղաքը։</p>
+    </div>
+    <div class="museum-card">
+      <div class="museum-icon">⛪</div>
+      <h3>Հաղպատ և Սանահին</h3>
+      <p>Միջնադարյան հոգևոր և մշակութային կենտրոններ։</p>
+    </div>
+    <div class="museum-card">
+      <div class="museum-icon">🏛️</div>
+      <h3>Կիլիկյան Հայաստան</h3>
+      <p>Հայկական պետականության կարևոր պատմական էջերից։</p>
+    </div>
+    <div class="museum-card">
+      <div class="museum-icon">📜</div>
+      <h3>Պատմական աղբյուրներ</h3>
+      <p>Պատմիչների վկայություններ և ուսումնասիրություններ։</p>
+    </div>
+  </div>
+  <div class="notice">
+    Թանգարանի նյութերը կարելի է լրացնել աշակերտների
+    հետազոտություններով, լուսանկարներով և QR հղումներով։
+  </div>
+</section>
+
+<!-- ԱԲ ԶՐՈՒՅՑ -->
+<section id="ai" class="page">
+  <h2 class="section-title">Զրույց թագուհու հետ 👑</h2>
+  <p class="intro">
+    Տուր հարցեր հայոց թագուհիների պատմության մասին։
+  </p>
+  <div class="chat-box">
+    <div class="chat-heading">🤖 Պատմության թվային ուղեկից</div>
+    <div id="chat-messages" class="chat-messages">
+      <div class="bot-message">
+        Ողջո՛ւյն։ Ես քո պատմական ուղեկիցն եմ։
+        Ի՞նչ կուզես իմանալ հայոց թագուհիների մասին։
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="chat-input" placeholder="Գրիր քո հարցը..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+    <small class="notice">
+      Այս առաջին տարբերակում գործում է տեղային ցուցադրական
+      պատասխանների համակարգը։ Իրական ԱԲ կապը կավելացնենք
+      անվտանգ սերվերային միացմամբ։
+    </small>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>👑 ՀԱՅՈՑ ԹԱԳՈՒՀԻՆԵՐԸ</h3>
+  <p>Պատմություն • Գիտելիք • Տեխնոլոգիա</p>
+  <p>Ստեղծված է կրթական նախագծի շրջանակում</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
